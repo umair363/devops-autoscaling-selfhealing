@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SIS Portal — Student Information System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="layout">
+
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-mark">SIS</span>
+          <span class="logo-text">Student Information System</span>
+        </div>
+        <p class="header-tagline">Academic Records Portal</p>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <section class="search-section">
+        <label class="search-label" for="regInput">Registration Number</label>
+        <div class="search-row">
+          <input
+            type="text"
+            id="regInput"
+            class="search-input"
+            placeholder="e.g. FA21-BCS-001"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="search-btn" id="searchBtn" onclick="lookup()">Search</button>
+        </div>
+        <p class="hint">Try: FA21-BCS-001 &nbsp;·&nbsp; FA21-BSE-002 &nbsp;·&nbsp; SP22-BCS-002 &nbsp;·&nbsp; FA23-BCS-001</p>
+      </section>
+
+      <div id="error-box" class="error-box hidden">
+        <span id="error-msg"></span>
+      </div>
+
+      <div id="loader" class="loader hidden">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+
+      <section id="result" class="result hidden">
+
+        <div class="card profile-card">
+          <div class="profile-top">
+            <div class="avatar" id="avatar"></div>
+            <div class="profile-info">
+              <h2 id="full-name"></h2>
+              <code id="reg-no"></code>
+              <p id="program"></p>
+            </div>
+            <div class="cgpa-badge">
+              <span class="cgpa-label">CGPA</span>
+              <span class="cgpa-value" id="cgpa"></span>
+              <div class="cgpa-bar-wrap"><div class="cgpa-bar" id="cgpa-bar"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">
+            Current Enrollment
+            <span class="pill" id="enrollment-count"></span>
+          </h3>
+          <table class="data-table" id="enrollment-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Subject</th>
+                <th>Credit Hours</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Result Transcript</h3>
+          <div id="transcript-container"></div>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="footer">
+      Student Information System &mdash; Muhammad Umair &nbsp;·&nbsp; FA23-BCS-135
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
